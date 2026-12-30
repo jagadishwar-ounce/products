@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 
-
 export default function ProductDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -15,7 +14,6 @@ export default function ProductDetails() {
         })
         .then((result) => {
           setProduct(result);
-          console.log(result);
         });
     };
 
@@ -40,7 +38,8 @@ export default function ProductDetails() {
           <h2 className="details-title">{product.title}</h2>
           <p className="details-price">${product.price}</p>
           <p className="details-rating">
-            ⭐ {product.rating.rate} <span>({product.rating.count} reviews)</span>
+            ⭐ {product.rating.rate}{" "}
+            <span>({product.rating.count} reviews)</span>
           </p>
           <p className="details-description">{product.description}</p>
         </div>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { BrowserRouter, Routes, Route, useNavigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import ProductDetails from "./ProductDetails";
 import "./root.css";
 
@@ -17,7 +17,6 @@ export default function Root(props) {
 function ProductList() {
   const [products, setProducts] = useState([]);
   const [search, setSearch] = useState("");
-  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchProducts = () => {
@@ -51,16 +50,16 @@ function ProductList() {
 
       <div className="products-container">
         {filteredProducts.map((product) => (
-          <div
+          <Link
+            to={`/product/${product.id}`}
             className="product-card"
             key={product.id}
-            onClick={() => navigate(`/product/${product.id}`)}
           >
             <img src={product.image} alt={product.title} />
             <h3>{product.title}</h3>
             <p className="price">{product.price}</p>
             <p className="rating">⭐ {product.rating.rate}</p>
-          </div>
+          </Link>
         ))}
       </div>
     </>
