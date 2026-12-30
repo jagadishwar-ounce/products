@@ -1,9 +1,12 @@
-import { render } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import Root from "./root.component";
 
 describe("Root component", () => {
-  it("should be in the document", () => {
-    const { getByText } = render(<Root name="Testapp" />);
-    expect(getByText(/Testapp is mounted!/i)).toBeInTheDocument();
+  it("should render the search input", () => {
+    render(<Root name="Testapp" />);
+
+    expect(
+      screen.getByPlaceholderText("Search products...")
+    ).toBeInTheDocument();
   });
 });
